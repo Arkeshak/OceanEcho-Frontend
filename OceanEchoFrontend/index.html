@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OceanEcho — Every action makes a wave</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Background -->
+  <div class="bg">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="grid"></div>
+    <div class="bubbles"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="header glass">
+    <div class="brand">
+      <div class="logo">🌊</div>
+      <div class="texts">
+        <h1>OceanEcho</h1>
+        <p>Every action makes a wave</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="toggleDark" class="icon-btn" aria-label="Toggle theme">🌓</button>
+      <span class="pill">Demo • Mock Data</span>
+    </div>
+  </header>
+
+  <!-- SPLASH (Visible on load) -->
+  <section id="splash" class="splash">
+    <div class="splash-card glass">
+      <div class="logo-big">🌊</div>
+      <h2>Welcome to OceanEcho</h2>
+      <p>Adopt the ocean. Make it thrive with your daily eco-actions.</p>
+      <div class="splash-cta">
+        <button id="startBtn" class="btn primary" type="button">Get Started</button>
+        <button id="skipBtn" class="btn ghost" type="button">Skip Onboarding</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ONBOARDING (Hidden until Get Started) -->
+  <section id="onboarding" class="onboarding hidden">
+    <div class="slides glass">
+      <div class="slide active">
+        <h3>Our oceans are in trouble</h3>
+        <p>Plastic pollution harms fish, turtles, and coral reefs. Your journey starts here.</p>
+      </div>
+      <div class="slide">
+        <h3>Your small actions matter</h3>
+        <p>Refuse single-use plastic, reuse and recycle — tiny habits create big waves.</p>
+      </div>
+      <div class="slide">
+        <h3>Watch the ocean heal</h3>
+        <p>Log missions to clean your virtual ocean and unlock badges & marine friends.</p>
+      </div>
+      <div class="slides-actions">
+        <button id="prevSlide" class="btn ghost" type="button">Back</button>
+        <button id="nextSlide" class="btn primary" type="button">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN APP -->
+  <main class="container">
+    <nav class="tabs glass">
+      <button class="tab active" data-tab="dashboard" type="button">Dashboard</button>
+      <button class="tab" data-tab="missions" type="button">Missions</button>
+      <button class="tab" data-tab="impact" type="button">Impact</button>
+      <button class="tab" data-tab="adopt" type="button">Adopt</button>
+      <button class="tab" data-tab="quiz" type="button">Quiz</button>
+    </nav>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="panel active">
+      <div class="panel-grid">
+        <div class="ocean glass">
+          <div id="oceanScene" class="ocean-scene ocean--dirty" role="img" aria-label="Virtual ocean scene">
+            <span class="trash t1">🛍️</span>
+            <span class="trash t2">🧴</span>
+            <span class="trash t3">🥤</span>
+            <span class="fish f1">🐟</span>
+            <span class="fish f2">🐠</span>
+            <span class="turtle">🐢</span>
+            <span class="coral">🪸</span>
+          </div>
+          <div class="ocean-overlay">
+            <div class="stat">
+              <div class="label">Plastics Removed</div>
+              <div id="plasticsRemoved" class="value">0</div>
+            </div>
+            <div class="stat">
+              <div class="label">Points</div>
+              <div id="points" class="value">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta glass">
+          <h3 id="oceanTitle">The ocean needs your help</h3>
+          <p id="oceanMsg" class="muted">Log a mission to start cleaning your ocean.</p>
+          <div class="cta-actions">
+            <button class="btn primary" data-nav="missions" type="button">Do a Mission</button>
+            <button class="btn soft" data-nav="impact" type="button">View Impact</button>
+          </div>
+          <div class="mini-cards">
+            <div class="mini"><span>🏆</span> Badges waiting</div>
+            <div class="mini"><span>🐢</span> Adopt a friend</div>
+            <div class="mini"><span>🧠</span> Quick quiz</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MISSIONS -->
+    <section id="missions" class="panel">
+      <header class="panel-head">
+        <h3>Eco Missions</h3>
+        <p class="muted">Complete simple actions to improve your ocean's health.</p>
+      </header>
+      <div id="missionList" class="cards-grid"></div>
+    </section>
+
+    <!-- IMPACT -->
+    <section id="impact" class="panel">
+      <header class="panel-head">
+        <h3>Your Impact</h3>
+        <p class="muted">See how your actions echo across the ocean.</p>
+      </header>
+      <div class="impact-grid">
+        <div class="impact glass">
+          <div class="label">Plastics Avoided</div>
+          <div id="impactPlastics" class="big">0</div>
+        </div>
+        <div class="impact glass">
+          <div class="label">Sea Life Helped</div>
+          <div id="impactSeaLife" class="big">0 turtles</div>
+        </div>
+        <div class="impact glass full">
+          <div class="label">Next Badge</div>
+          <div class="progress">
+            <div id="badgeProgress" class="bar" style="width:0%"></div>
+          </div>
+          <div id="badgeHint" class="muted small">Earn 40 pts for the next badge.</div>
+        </div>
+      </div>
+
+      <h4>Badges</h4>
+      <div id="badgeList" class="badge-row"></div>
+    </section>
+
+    <!-- ADOPT -->
+    <section id="adopt" class="panel">
+      <header class="panel-head">
+        <h3>Adopt a Marine Friend</h3>
+        <p class="muted">Earn adoption points by finishing missions — help them thrive.</p>
+      </header>
+      <div class="adopt-grid">
+        <div class="adopt glass">
+          <div class="emoji">🐢</div>
+          <div class="title">Sea Turtle</div>
+          <div class="points"><span id="turtlePts">0</span> pts</div>
+          <button class="btn soft small" data-adopt="turtle" type="button">Set as Adopted</button>
+        </div>
+        <div class="adopt glass">
+          <div class="emoji">🐬</div>
+          <div class="title">Dolphin</div>
+          <div class="points"><span id="dolphinPts">0</span> pts</div>
+          <button class="btn soft small" data-adopt="dolphin" type="button">Set as Adopted</button>
+        </div>
+        <div class="adopt glass">
+          <div class="emoji">🐋</div>
+          <div class="title">Whale</div>
+          <div class="points"><span id="whalePts">0</span> pts</div>
+          <button class="btn soft small" data-adopt="whale" type="button">Set as Adopted</button>
+        </div>
+      </div>
+      <div class="adopted muted">Adopted: <strong id="adoptedName">Sea Turtle</strong></div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz" class="panel">
+      <header class="panel-head">
+        <h3>Quick Quiz</h3>
+        <p class="muted">Answer & earn bonus points.</p>
+      </header>
+      <div class="quiz glass">
+        <div id="quizQ" class="q">Which animal has three hearts?</div>
+        <div class="opts">
+          <button class="btn option" data-ans="Octopus" type="button">Octopus</button>
+          <button class="btn option" data-ans="Dolphin" type="button">Dolphin</button>
+          <button class="btn option" data-ans="Whale Shark" type="button">Whale Shark</button>
+          <button class="btn option" data-ans="Ray" type="button">Ray</button>
+        </div>
+        <div id="quizMsg" class="msg"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer glass">
+    <small>Frontend demo • No backend • © OceanEcho</small>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Defer so JS runs after DOM -->
+  <script defer src="app.js"></script>
+</body>
+
+</html>
